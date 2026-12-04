@@ -197,13 +197,20 @@ export function MarketplaceProvider({ children }: { children: React.ReactNode })
     const formData = new FormData();
     formData.append('file', file);
 
-    const response = await fetch('/api/upload', {
+    const response = await fetch(`${import.meta.env.BASE_URL}api/upload`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
       },
       body: formData,
     });
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error(
+        'Direct file upload requires the Node server. On static hosting (such as GitHub Pages), paste an image or video URL directly.'
+      );
+    }
 
     const data = (await response.json()) as { url?: string; kind?: 'image' | 'video'; error?: string };
     if (!response.ok || !data.url || !data.kind) {

@@ -1,6 +1,14 @@
 import type { Farmer, HarvestVideo, Product } from '../types/marketplace';
+import heroHarvestImg from '../assets/images/hero_farmers_harvest_1796401803605.jpg';
+import heirloomTomatoesImg from '../assets/images/produce_heirloom_tomatoes_1796401803292.jpg';
+import honeycrispApplesImg from '../assets/images/produce_honeycrisp_apples_1796401804476.jpg';
+import rainbowCarrotsImg from '../assets/images/produce_rainbow_carrots_1796401804027.jpg';
+import strawberriesBerriesImg from '../assets/images/produce_strawberries_berries_1796401804748.jpg';
+import farmerPortraitImg from '../assets/images/farmer_portrait_orchard_1796401805460.jpg';
 
-export const HERO_BANNER_IMAGE = '/src/assets/images/hero_farmers_harvest_1796401803605.jpg';
+const BASE = import.meta.env.BASE_URL;
+
+export const HERO_BANNER_IMAGE = heroHarvestImg;
 
 export const DEMO_FARMERS: Farmer[] = [
   {
@@ -14,11 +22,8 @@ export const DEMO_FARMERS: Farmer[] = [
       'Picked at first light when sugars peak; zero synthetic sprays, drip-fed spring irrigation, and same-morning crate sorting.',
     publicContact: 'stand@suncrestheritage.example · (707) 555-0148',
     farmStandHours: 'Thu–Sun · 8:00 AM – 2:00 PM',
-    profileImageUrl: '/src/assets/images/farmer_portrait_orchard_1796401805460.jpg',
-    farmPhotos: [
-      '/src/assets/images/hero_farmers_harvest_1796401803605.jpg',
-      '/src/assets/images/farmer_portrait_orchard_1796401805460.jpg',
-    ],
+    profileImageUrl: farmerPortraitImg,
+    farmPhotos: [heroHarvestImg, farmerPortraitImg],
     specialties: ['Heirloom Tomatoes', 'Lacinato Kale', 'Early Girl Dry-Farmed', 'Sweet Basil'],
     addressLabel: '4820 Gravenstein Hwy N, Sebastopol, CA 95472',
     latitude: 38.4192,
@@ -43,8 +48,8 @@ export const DEMO_FARMERS: Farmer[] = [
       'Tree-ripened hand harvesting using padded canvas buckets, cold-cellar storage at 36°F, and organic mineral soil amendments.',
     publicContact: 'orchard@redwoodcreek.example · (707) 555-0192',
     farmStandHours: 'Fri–Mon · 9:00 AM – 4:00 PM',
-    profileImageUrl: '/src/assets/images/produce_honeycrisp_apples_1796401804476.jpg',
-    farmPhotos: ['/src/assets/images/produce_honeycrisp_apples_1796401804476.jpg'],
+    profileImageUrl: honeycrispApplesImg,
+    farmPhotos: [honeycrispApplesImg],
     specialties: ['Honeycrisp Apples', 'Gravenstein Apples', 'Mission Figs', 'Bartlett Pears'],
     addressLabel: '1945 Dry Creek Rd, Healdsburg, CA 95448',
     latitude: 38.6274,
@@ -69,11 +74,8 @@ export const DEMO_FARMERS: Farmer[] = [
       'Broadforked permanent raised beds, solar-powered wash station, and biodegradable pulp berry punnets packed within two hours of picking.',
     publicContact: 'hello@meadowbrookfarm.example · (707) 555-0163',
     farmStandHours: 'Wed–Sun · 8:30 AM – 3:00 PM',
-    profileImageUrl: '/src/assets/images/produce_rainbow_carrots_1796401804027.jpg',
-    farmPhotos: [
-      '/src/assets/images/produce_rainbow_carrots_1796401804027.jpg',
-      '/src/assets/images/produce_strawberries_berries_1796401804748.jpg',
-    ],
+    profileImageUrl: rainbowCarrotsImg,
+    farmPhotos: [rainbowCarrotsImg, strawberriesBerriesImg],
     specialties: ['Rainbow Carrots', 'Albion Strawberries', 'Triple Crown Blackberries', 'French Radishes'],
     addressLabel: '7120 Bodega Ave, Petaluma, CA 94952',
     latitude: 38.2489,
@@ -109,7 +111,7 @@ export const DEMO_PRODUCTS: Product[] = [
       'Green Zebra, Brandywine, and Marvel Stripe tomatoes dry-farmed for deep umami sweetness.',
     growingStory:
       'Started in unheated glasshouses in early spring and transplanted into compost-rich volcanic loam. Once established, irrigation is tapered off so roots dive deep, concentrating flavor and natural acids.',
-    imageUrl: '/src/assets/images/produce_heirloom_tomatoes_1796401803292.jpg',
+    imageUrl: heirloomTomatoesImg,
     isDemo: true,
   },
   {
@@ -131,7 +133,7 @@ export const DEMO_PRODUCTS: Product[] = [
       'Snappy, honey-sweet crimson apples cooled overnight in our creekside cellar.',
     growingStory:
       'Grown on 18-year-old semi-dwarf trees pruned for full sun exposure. Cool Dry Creek nights paint the blush skin while locking in crisp cellular snap.',
-    imageUrl: '/src/assets/images/produce_honeycrisp_apples_1796401804476.jpg',
+    imageUrl: honeycrispApplesImg,
     isDemo: true,
   },
   {
@@ -153,7 +155,7 @@ export const DEMO_PRODUCTS: Product[] = [
       'Purple Haze, Solar Yellow, and Nantes carrots pulled with feathery tops intact.',
     growingStory:
       'Direct-seeded into deep broadforked sandy loam. Late autumn valley chills convert root starches into natural sugars, making them crisp straight from the field.',
-    imageUrl: '/src/assets/images/produce_rainbow_carrots_1796401804027.jpg',
+    imageUrl: rainbowCarrotsImg,
     isDemo: true,
   },
   {
@@ -175,7 +177,7 @@ export const DEMO_PRODUCTS: Product[] = [
       'Sun-ripened everbearing coastal strawberries paired with glossy thornless blackberries.',
     growingStory:
       'Mulched with clean oat straw to keep fruit off damp soil and pollinated by native mason bees nesting along our hedgerow.',
-    imageUrl: '/src/assets/images/produce_strawberries_berries_1796401804748.jpg',
+    imageUrl: strawberriesBerriesImg,
     isDemo: true,
   },
   {
@@ -197,7 +199,7 @@ export const DEMO_PRODUCTS: Product[] = [
       'Tender dark blue-green dinosaur kale leaves and peppery field arugula cut at dawn.',
     growingStory:
       'Grown under breathable insect netting with zero pesticides. Leaves are triple-rinsed in cold well water and bunched with natural twine.',
-    imageUrl: '/src/assets/images/hero_farmers_harvest_1796401803605.jpg',
+    imageUrl: heroHarvestImg,
     isDemo: true,
   },
   {
@@ -219,7 +221,7 @@ export const DEMO_PRODUCTS: Product[] = [
       'Jammy, honey-throated purple figs harvested by hand into shallow wooden crates.',
     growingStory:
       'Dry-land orchard trees planted along our south-facing hillside receive winter rain only, producing dense, syrupy late-season fruit.',
-    imageUrl: '/src/assets/images/hero_farmers_harvest_1796401803605.jpg',
+    imageUrl: heroHarvestImg,
     isDemo: true,
   },
 ];
@@ -236,8 +238,8 @@ export const DEMO_VIDEOS: HarvestVideo[] = [
       'Hi, I am Clara Vance at Suncrest Heritage Farm in Sebastopol. We grow flavor-first heirloom varieties by training roots deep into volcanic soil.',
     cultivationNotes:
       'Walkthrough covers compost bedding, trellis pruning for airflow, tapering irrigation for sugar concentration, and dawn harvesting into wooden crates.',
-    videoUrl: '/demo-videos/demo_tomato_harvest.mp4',
-    posterUrl: '/src/assets/images/produce_heirloom_tomatoes_1796401803292.jpg',
+    videoUrl: `${BASE}demo-videos/demo_tomato_harvest.mp4`,
+    posterUrl: heirloomTomatoesImg,
     durationLabel: '0:08 Demo Reel',
     isDemo: true,
   },
@@ -252,8 +254,8 @@ export const DEMO_VIDEOS: HarvestVideo[] = [
       'Welcome to Redwood Creek Orchards in Healdsburg. Our family has tended these orchard rows for three generations alongside native pollinators.',
     cultivationNotes:
       'See how we thin fruit clusters by hand in summer, maintain cover-crop alleys for beneficial insects, and cool apples within an hour of picking.',
-    videoUrl: '/demo-videos/demo_orchard_walkthrough.mp4',
-    posterUrl: '/src/assets/images/farmer_portrait_orchard_1796401805460.jpg',
+    videoUrl: `${BASE}demo-videos/demo_orchard_walkthrough.mp4`,
+    posterUrl: farmerPortraitImg,
     durationLabel: '0:08 Demo Reel',
     isDemo: true,
   },
@@ -268,8 +270,8 @@ export const DEMO_VIDEOS: HarvestVideo[] = [
       'I am Hannah Lindqvist at Meadowbrook Root & Berry in Petaluma. Healthy living soil is everything when it comes to sweet winter roots.',
     cultivationNotes:
       'Demonstrates broadfork aeration without inverting soil layers, flame weeding pre-emergence, and gentle hand pulling after morning fog.',
-    videoUrl: '/demo-videos/demo_root_harvest.mp4',
-    posterUrl: '/src/assets/images/produce_rainbow_carrots_1796401804027.jpg',
+    videoUrl: `${BASE}demo-videos/demo_root_harvest.mp4`,
+    posterUrl: rainbowCarrotsImg,
     durationLabel: '0:08 Demo Reel',
     isDemo: true,
   },
