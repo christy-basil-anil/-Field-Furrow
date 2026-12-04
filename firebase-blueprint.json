@@ -1,0 +1,443 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account and role record isolated from public marketplace catalogs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Account display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified account email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["farmer", "customer"],
+          "description": "Self-selected non-privileged marketplace role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last account update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Administrator UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Administrator email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Grant timestamp."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Farmer": {
+      "title": "Farmer",
+      "description": "Public profile of a local farmer and their farmstead.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the farmer or admin who owns this profile."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Farmer full name."
+        },
+        "farmName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Name of the farm or orchard."
+        },
+        "region": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "County, valley, or growing region."
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500,
+          "description": "Farmer biography and growing philosophy."
+        },
+        "harvestPractices": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600,
+          "description": "Cultivation, soil health, and harvesting methods."
+        },
+        "publicContact": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional public farm stand inquiry info."
+        },
+        "farmStandHours": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional farm stand visiting hours."
+        },
+        "profileImageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL of farmer portrait photo."
+        },
+        "farmPhotos": {
+          "type": "array",
+          "description": "List of farm photograph URLs (max 6)."
+        },
+        "specialties": {
+          "type": "array",
+          "description": "List of primary crops grown (max 8)."
+        },
+        "addressLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Human-readable farm location address or road."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Exact WGS84 latitude of the farm."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Exact WGS84 longitude of the farm."
+        },
+        "directionsNote": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Driving directions to the farm gate or stand."
+        },
+        "nearbyLandmarks": {
+          "type": "array",
+          "description": "Nearby landmarks for orientation (max 6)."
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Whether this record is sample demonstration content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "name",
+        "farmName",
+        "region",
+        "bio",
+        "harvestPractices",
+        "publicContact",
+        "farmStandHours",
+        "profileImageUrl",
+        "farmPhotos",
+        "specialties",
+        "addressLabel",
+        "latitude",
+        "longitude",
+        "directionsNote",
+        "nearbyLandmarks",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Fresh fruit or vegetable linked directly to its producer.",
+      "type": "object",
+      "properties": {
+        "farmerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document ID of the producing farmer."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the farmer or admin who owns this product."
+        },
+        "farmerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Producer display name."
+        },
+        "farmName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Producing farm name."
+        },
+        "farmLocationLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "Farm city/region label."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Produce item name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Fruits", "Vegetables", "Organic Produce", "Seasonal Produce"],
+          "description": "Primary marketplace category."
+        },
+        "isSeasonal": {
+          "type": "boolean",
+          "description": "Featured in Seasonal Produce."
+        },
+        "isFreshHarvest": {
+          "type": "boolean",
+          "description": "Featured in Freshly Harvested."
+        },
+        "isOrganic": {
+          "type": "boolean",
+          "description": "Grown with organic practices."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price per unit in INR (Rupees)."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Measurement unit (lb, bunch, pint, basket)."
+        },
+        "harvestDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30,
+          "description": "Most recent harvest date."
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240,
+          "description": "Concise card summary."
+        },
+        "growingStory": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "description": "Cultivation and harvesting story."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Product photograph URL."
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Whether this record is sample demonstration content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "farmerId",
+        "ownerUid",
+        "farmerName",
+        "farmName",
+        "farmLocationLabel",
+        "name",
+        "category",
+        "isSeasonal",
+        "isFreshHarvest",
+        "isOrganic",
+        "price",
+        "unit",
+        "harvestDate",
+        "shortDescription",
+        "growingStory",
+        "imageUrl",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HarvestVideo": {
+      "title": "HarvestVideo",
+      "description": "Farmer-uploaded video showing cultivation, harvesting, and farmer introduction.",
+      "type": "object",
+      "properties": {
+        "farmerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document ID of the farmer."
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional linked product ID."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the uploader."
+        },
+        "farmerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Farmer name."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Video title."
+        },
+        "farmerIntro": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Short introduction from the farmer shown alongside the video."
+        },
+        "cultivationNotes": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800,
+          "description": "How the produce is grown and harvested."
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL to authentic farmer-uploaded MP4/WebM video file."
+        },
+        "posterUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Poster frame URL."
+        },
+        "durationLabel": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Video duration text."
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Whether this entry is sample demo metadata."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "farmerId",
+        "productId",
+        "ownerUid",
+        "farmerName",
+        "title",
+        "farmerIntro",
+        "cultivationNotes",
+        "videoUrl",
+        "posterUrl",
+        "durationLabel",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user accounts and role records isolated per user."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup documents."
+    },
+    "/farmers/{farmerId}": {
+      "schema": { "$ref": "#/entities/Farmer" },
+      "description": "Public farmer profiles and exact farm coordinates."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Fruits and vegetables linked to producing farmers."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/HarvestVideo" },
+      "description": "Farmer cultivation and harvesting videos."
+    }
+  }
+}
